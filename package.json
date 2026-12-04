@@ -1,0 +1,14 @@
+{
+  "name": "top-fragrance-system",
+  "version": "1.0.0",
+  "description": "Perfume Sales & Profit Tracking System with PostgreSQL (Neon) backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node db-init.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "pg": "^8.13.1"
+  }
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#14110f">
+  <title>Perfume Sales &amp; Profit Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181b22'/%3E%3Cpath d='M25 14h14v6H25zM28 20h8v4h-8z' fill='%23d4a64a'/%3E%3Crect x='18' y='24' width='28' height='26' rx='6' fill='none' stroke='%23d4a64a' stroke-width='3'/%3E%3Cpath d='M24 38c4-3 12-3 16 0v6a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-6z' fill='%23d4a64a' opacity='0.85'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="storage-banner" class="storage-banner hidden" role="alert">
+    <div class="storage-banner-inner">
+      <span id="storage-banner-msg"></span>
+      <div id="storage-banner-actions" class="storage-banner-actions"></div>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6v3H9z"/><path d="M10 6h4v2h-4z"/>
+            <rect x="6" y="8" width="12" height="13" rx="3"/>
+            <path d="M9 14c2-1.5 4-1.5 6 0"/>
+          </svg>
+        </span>
+        <div>
+          <div id="header-business-name" class="brand-title">Perfume Tracker</div>
+          <div id="header-subtitle" class="brand-subtitle">Decant Sales &amp; Profit</div>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-btn" data-tab="dashboard">Dashboard</button>
+        <button type="button" class="nav-btn" data-tab="sell">Sell</button>
+        <button type="button" class="nav-btn" data-tab="perfumes">Perfumes</button>
+        <button type="button" class="nav-btn" data-tab="summary">Summary</button>
+        <button type="button" class="nav-btn" data-tab="monthly">Monthly</button>
+        <button type="button" class="nav-btn" data-tab="settings">Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main" id="app-main">
+    <section id="tab-dashboard" class="tab-panel" role="tabpanel" aria-label="Dashboard"></section>
+    <section id="tab-sell" class="tab-panel" role="tabpanel" aria-label="Sell"></section>
+    <section id="tab-perfumes" class="tab-panel" role="tabpanel" aria-label="Perfumes"></section>
+    <section id="tab-summary" class="tab-panel" role="tabpanel" aria-label="Summary"></section>
+    <section id="tab-monthly" class="tab-panel" role="tabpanel" aria-label="Monthly"></section>
+    <section id="tab-settings" class="tab-panel" role="tabpanel" aria-label="Settings"></section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button type="button" class="mobile-nav-btn" data-tab="dashboard">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/>
+        <rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>
+      </svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="sell">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      <span>Sell</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="perfumes">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 3h6v3H9z"/><path d="M10 6h4v2h-4z"/>
+        <rect x="6" y="8" width="12" height="13" rx="3"/>
+      </svg>
+      <span>Perfumes</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="summary">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+        <line x1="6" y1="20" x2="6" y2="14"/>
+      </svg>
+      <span>Summary</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="monthly">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      <span>Monthly</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="settings">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="storage.js"></script>
+  <script src="calc.js"></script>
+  <script src="ui.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
